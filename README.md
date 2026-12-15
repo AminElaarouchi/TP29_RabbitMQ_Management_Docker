@@ -49,3 +49,7 @@ curl.exe -u $auth http://127.0.0.1:15672/api/bindings/%2F/e/2iteExchange/q/2iteQ
 ```
 
 Le compte `guest` est réservé aux accès locaux dans cette démonstration. Pour une machine partagée ou un déploiement réseau, créer un compte dédié et adapter la configuration avant d'exposer l'interface.
+
+## Résultat vérifié
+
+Le 15 décembre 2026, les manipulations ont été réalisées dans RabbitMQ Management 3.12.9. L'API Management a confirmé l'échange `2iteExchange` (`direct`, durable), la file `2iteQueue` (`classic`, durable) et un binding entre les deux avec une clé de routage vide. Le message `Hi I'm Oussama from RabbitMQ WebUI` a été publié et affiché avec **Get Message(s)** en mode **Nack message requeue true**. Après cette lecture, la file contenait encore **1 message Ready**.
